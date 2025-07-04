@@ -13,16 +13,6 @@ const client = new Client({
     intents: ['Guilds', 'GuildMembers', 'GuildMessages', 'MessageContent']
 });
 
-function reconnectbot() {
-    console.log("Estou tentando voltar...");
-    client.login(process.env.TOKEN).then(() => {
-        console.log("Estou de volta!!!");
-    }).catch(error => {
-        console.error("Não consegui entrar novamente.", error);
-        setTimeout(reconnectbot, 5000); // tenta reconectar apos um certo tempo
-    });
-}
-
 // evento quando o bot liga
 client.on("ready", async () => {
     const guild_count = await client.guilds.fetch(); // Busca todos os servidores
@@ -35,11 +25,6 @@ client.on("ready", async () => {
         type: ActivityType.Watching
     });
     registerCommands(client);
-})
-
-client.on('shardDisconnect', (event, shardId) => {
-    console.log(`Cai do server... (shard ${shardId}. Tentando me reconectar...`);
-    reconnectbot();
 })
 
 client.on('interactionCreate', async interaction => {
